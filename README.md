@@ -1,2 +1,28 @@
 # BookVerse
-LetterBoxed but for Books.
+BookVerse is a social book discovery and reading-tracking platform inspired by Letterboxd and Goodreads. Users can discover books, track what they have read, rate books, and share reviews with other readers.
+# Features:
+# User Authentication
+- Create an account
+- Log in securely
+- JWT-based authentication
+- Protected user sessions
+# Book Discovery
+- Search for books using title, author, or keywords
+- View book details including:
+    - Cover image
+    - Title
+    - Author
+    - Description
+    - Publication information
+# Ratings
+- Rate books on a 1–5 scale
+- View average ratings for books
+# Reviews
+- Write reviews for books
+- Edit your reviews
+- Delete your reviews
+- View reviews written by other users
+# User Profiles
+- View personal profile information
+- View books reviewed by the user
+- View ratings submitted by the user
