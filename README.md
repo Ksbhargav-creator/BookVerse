@@ -1,6 +1,7 @@
 # BookVerse
 BookVerse is a social book discovery and reading-tracking platform inspired by Letterboxd and Goodreads. Users can discover books, track what they have read, rate books, and share reviews with other readers.
 # Features:
+-Rates Books using users
 # User Authentication
 - Create an account
 - Log in securely
