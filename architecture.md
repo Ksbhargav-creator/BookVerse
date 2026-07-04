@@ -157,11 +157,3 @@ React + Go + PostgreSQL + Redis
 - Microservices
 
 ---
-
-## Week 1 Deliverables
-
-- Architecture approved
-- Folder structure finalized
-- Technology stack finalized
-- API strategy documented
-- Deployment strategy documented
