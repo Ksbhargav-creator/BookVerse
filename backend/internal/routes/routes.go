@@ -1,0 +1,35 @@
+package routes
+
+import "github.com/gin-gonic/gin"
+
+func RegisterRoutes(router *gin.Engine) {
+	//Defining endpoints and binding them to nil functions
+	api := router.Group("/api/v1")
+	{
+		auth := api.Group("/auth")
+		{
+			auth.POST("/signup", nil)
+			auth.POST("/login", nil)
+			auth.POST("/logout", nil)
+		}
+
+		books := api.Group("/books")
+		{
+			auth.GET("", nil)
+			auth.GET("/:id", nil)
+		}
+
+		reviews := api.Group("/reviews")
+		{
+			reviews.POST("", nil)
+			reviews.PATCH("/:id", nil)
+			reviews.DELETE("/:id", nil)
+		}
+
+		users := api.Group("/users")
+		{
+			users.GET("/:id", nil)
+			users.POST("/:id/follow", nil)
+		}
+	}
+}
