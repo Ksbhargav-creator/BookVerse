@@ -1,4 +1,4 @@
-package routes
+package server
 
 import "github.com/gin-gonic/gin"
 
@@ -15,8 +15,8 @@ func RegisterRoutes(router *gin.Engine) {
 
 		books := api.Group("/books")
 		{
-			auth.GET("", nil)
-			auth.GET("/:id", nil)
+			books.GET("", nil)
+			books.GET("/:id", nil)
 		}
 
 		reviews := api.Group("/reviews")
@@ -30,6 +30,13 @@ func RegisterRoutes(router *gin.Engine) {
 		{
 			users.GET("/:id", nil)
 			users.POST("/:id/follow", nil)
+		}
+
+		library := api.Group("/library")
+		{
+			library.GET("/library", nil)
+			library.POST("/library/shelve", nil)
+			library.PATCH("/library/:bookId/finish", nil)
 		}
 	}
 }
