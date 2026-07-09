@@ -7,7 +7,7 @@
 import type { FC } from 'react';
 import { motion } from 'framer-motion';
 import { Search, ArrowRight, BookOpen, Sparkles, TrendingUp, Users } from 'lucide-react';
-import { fadeIn, slideUp, staggerContainer, staggerChild, scaleIn } from '../../utils/animations';
+import { fadeIn, staggerContainer, staggerChild, scaleIn } from '../../utils/animations';
 
 // ── Floating stat mini-cards data ──────────────────────────
 const HERO_STATS = [
@@ -104,47 +104,33 @@ export const Hero: FC = () => {
 
             {/* Search Bar (UI only) */}
             <motion.div variants={staggerChild} className="mb-8">
-              <div
-                className="
-                  relative flex items-center w-full max-w-lg
-                  bg-white rounded-2xl shadow-[0_2px_16px_rgba(0,0,0,0.08)]
-                  border border-[#e8e3db] hover:border-[#1F4D3A]/40
-                  transition-colors duration-200
-                  focus-within:border-[#1F4D3A]/60
-                  focus-within:shadow-[0_2px_16px_rgba(31,77,58,0.12)]
-                "
-                role="search"
-              >
-                <Search
-                  className="absolute left-4 w-5 h-5 text-[#9aa3af] pointer-events-none flex-shrink-0"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  placeholder="Search books, authors, genres…"
+              <div className="relative w-full max-w-md">
+                <label className="sr-only">Search books</label>
+                <div
                   className="
-                    w-full pl-12 pr-[4.5rem] py-4
-                    bg-transparent rounded-2xl
-                    text-sm text-[#222831] placeholder:text-[#9aa3af]
-                    outline-none font-medium
+                    flex items-center w-full
+                    bg-white rounded-lg border border-[#e8e3db]
+                    px-3 py-2 text-sm
+                    shadow-sm
                   "
-                  aria-label="Search books, authors, or genres"
-                />
-                <motion.button
-                  className="
-                    absolute right-2.5
-                    flex items-center justify-center
-                    w-10 h-10 rounded-xl bg-[#1F4D3A]
-                    text-white
-                    shadow-sm hover:shadow-md hover:bg-[#1a4132]
-                    transition-all duration-150
-                  "
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  aria-label="Execute search"
+                  role="search"
                 >
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </motion.button>
+                  <Search className="w-4 h-4 text-[#9aa3af] mr-3" aria-hidden="true" />
+                  <input
+                    type="search"
+                    placeholder="Title / Author / ISBN"
+                    className="w-full bg-transparent text-sm text-[#222831] placeholder:text-[#9aa3af] outline-none"
+                    aria-label="Search books, authors, or genres"
+                  />
+                  <motion.button
+                    className="ml-3 flex items-center justify-center px-3 py-1.5 rounded-md bg-[#1F4D3A] text-white"
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    aria-label="Execute search"
+                  >
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </motion.button>
+                </div>
               </div>
               <p className="text-xs text-[#9aa3af] mt-2.5 ml-1">
                 Try{' '}

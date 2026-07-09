@@ -21,10 +21,13 @@ const GithubIcon = ({ className }: { className?: string }) => (
 import { useScrollY } from '../../hooks/useScrollY';
 import { NAV_LINKS } from '../../app/constants';
 import { scrollToSection } from '../../utils/helpers';
+import AuthModal from '../common/AuthModal';
 
 export const Navbar: FC = () => {
   const scrollY = useScrollY();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<'signin'|'signup'>('signin');
   const isScrolled = scrollY > 20;
 
   // Close mobile menu on resize to desktop
@@ -51,18 +54,12 @@ export const Navbar: FC = () => {
     }
   };
 
+  const headerClass = `fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${isScrolled ? 'bg-[#FAF8F4]/92 backdrop-blur-xl border-[#e8e3db] shadow-[0_1px_0_0_rgba(232,227,219,0.8)]' : 'bg-transparent border-transparent'}`;
+
   return (
     <>
       <motion.header
-        className={`
-          fixed top-0 left-0 right-0 z-50
-          transition-all duration-300
-          border-b
-          ${isScrolled
-            ? 'bg-[#FAF8F4]/92 backdrop-blur-xl border-[#e8e3db] shadow-[0_1px_0_0_rgba(232,227,219,0.8)]'
-            : 'bg-transparent border-transparent'
-          }
-        `}
+        className={headerClass}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
@@ -246,10 +243,10 @@ export const Navbar: FC = () => {
                 ))}
 
                 <div className="pt-3 pb-2 border-t border-[#e8e3db] mt-3 flex flex-col gap-2.5">
-                  <button className="btn btn-secondary w-full justify-center">
+                  <button className="btn btn-secondary w-full justify-center" onClick={() => { setAuthMode('signin'); setAuthOpen(true); setMobileOpen(false);} }>
                     Sign In
                   </button>
-                  <button className="btn btn-primary w-full justify-center">
+                  <button className="btn btn-primary w-full justify-center" onClick={() => { setAuthMode('signup'); setAuthOpen(true); setMobileOpen(false);} }>
                     Get Started — It's Free
                   </button>
                 </div>
@@ -258,6 +255,7 @@ export const Navbar: FC = () => {
           </>
         )}
       </AnimatePresence>
+      <AuthModal open={authOpen} initialMode={authMode} onClose={() => setAuthOpen(false)} />
     </>
   );
 };
